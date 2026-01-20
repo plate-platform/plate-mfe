@@ -1,0 +1,18 @@
+[submodule "shell"]
+	path = shell
+	url = git@github.com:plate-platform/shell.git
+[submodule "origin-mfe"]
+	path = origin-mfe
+	url = git@github.com:plate-platform/origin-mfe.git
+[submodule "workloads-mfe"]
+	path = workloads-mfe
+	url = git@github.com:plate-platform/workloads-mfe.git
+[submodule "assure-mfe"]
+	path = assure-mfe
+	url = git@github.com:plate-platform/assure-mfe.git
+[submodule "flows-mfe"]
+	path = flows-mfe
+	url = git@github.com:plate-platform/flows-mfe.git
+[submodule "plateai-mfe"]
+	path = plateai-mfe
+	url = git@github.com:plate-platform/plateai-mfe.git
