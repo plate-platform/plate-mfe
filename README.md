@@ -2,6 +2,58 @@
 
 A modern, scalable micro frontend architecture for platform engineering, built with Vue 3, Vite, and Module Federation.
 
+## 🚀 Quick Start
+
+### 1. Clone with Submodules
+
+```bash
+git clone --recursive git@github.com:plate-platform/plate-mfe.git
+cd plate-mfe
+```
+
+If you already cloned without `--recursive`:
+```bash
+git submodule update --init --recursive
+```
+
+### 2. Install Dependencies
+
+```bash
+# Install for all MFEs
+bash scripts/install-all.sh
+
+# Or manually for each:
+cd shell && npm install
+cd ../origin-mfe && npm install
+cd ../workloads-mfe && npm install
+cd ../assure-mfe && npm install
+cd ../flows-mfe && npm install
+cd ../plateai-mfe && npm install
+```
+
+### 3. Start All Services
+
+```bash
+# From the plate-mfe directory
+bash scripts/dev-all.sh
+```
+
+This starts all 6 microfrontends:
+- **Shell** (Host): http://localhost:3000
+- **Origin MFE**: http://localhost:3001
+- **Workloads MFE**: http://localhost:3002
+- **Assure MFE**: http://localhost:3003
+- **Flows MFE**: http://localhost:3004
+- **PlateAI MFE**: http://localhost:3005
+
+Logs are saved in `./logs/`
+
+### 4. Stop All Services
+
+```bash
+bash scripts/stop-all.sh
+```
+
 ## 🏗️ Architecture Overview
 
 ```
