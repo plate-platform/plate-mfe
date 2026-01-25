@@ -34,6 +34,10 @@ fi
 echo -e "${GREEN}✓ GitHub CLI is installed and authenticated${NC}"
 echo ""
 
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BASE_DIR="$(dirname "$SCRIPT_DIR")"
+
 # Repositories to create
 declare -a REPOS=(
     "shell"
@@ -67,8 +71,6 @@ done
 # Step 2: Push individual MFEs
 echo -e "${BLUE}Step 2: Pushing MFE repositories${NC}"
 echo ""
-
-BASE_DIR="/Users/bramha/development/workspace/plate-platform/plate-mfe"
 
 declare -A MFE_DIRS=(
     ["shell"]="shell"

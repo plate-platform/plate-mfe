@@ -10,7 +10,9 @@ RED='\033[0;31m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-BASE_DIR="/Users/bramha/development/workspace/plate-platform/plate-mfe"
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BASE_DIR="$(dirname "$SCRIPT_DIR")"
 
 echo -e "${BLUE}Pushing MFE repositories to GitHub...${NC}"
 echo ""

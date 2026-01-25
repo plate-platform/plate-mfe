@@ -3,7 +3,9 @@
 echo "📦 Installing dependencies for all MFEs..."
 echo ""
 
-BASE_DIR="/Users/bramha/development/workspace/plate-platform/plate-mfe"
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BASE_DIR="$(dirname "$SCRIPT_DIR")"
 
 cd "$BASE_DIR"
 

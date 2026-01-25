@@ -15,8 +15,9 @@ echo -e "${BLUE}Plate Platform MFE - GitHub Push${NC}"
 echo -e "${BLUE}======================================${NC}"
 echo ""
 
-# Base directory
-BASE_DIR="/Users/bramha/development/workspace/plate-platform/plate-mfe"
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BASE_DIR="$(dirname "$SCRIPT_DIR")"
 
 # Array of MFEs with their GitHub repo URLs
 declare -A MFES=(
