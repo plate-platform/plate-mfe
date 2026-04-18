@@ -29,7 +29,7 @@ echo "   ✓ Started Flows MFE (PID: $P5) - http://localhost:3004"
 cd "$BASE_DIR/plateai-mfe" && PORT=3005 npm run dev > "$BASE_DIR/logs/plateai.log" 2>&1 & P6=$!
 echo "   ✓ Started PlateAI MFE (PID: $P6) - http://localhost:3005"
 
-cd "$BASE_DIR/ai-chat-api" && npm run dev > "$BASE_DIR/logs/ai-chat-api.log" 2>&1 & P7=$!
+cd "$BASE_DIR/../apis/ai-chat-api" && npm run dev > "$BASE_DIR/logs/ai-chat-api.log" 2>&1 & P7=$!
 echo "   ✓ Started AI Chat API (PID: $P7) - http://localhost:3010"
 
 echo ""
