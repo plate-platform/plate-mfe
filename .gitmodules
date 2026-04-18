@@ -16,9 +16,6 @@
 [submodule "plateai-mfe"]
 	path = plateai-mfe
 	url = git@github.com:plate-platform/plateai-mfe.git
-[submodule "agents-mfe"]
-	path = agents-mfe
-	url = git@github.com:plate-platform/agents-mfe.git
 [submodule "chat-mfe"]
 	path = chat-mfe
 	url = git@github.com:plate-platform/chat-mfe.git
