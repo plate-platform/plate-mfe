@@ -29,6 +29,9 @@ echo "   ✓ Started Flows MFE (PID: $P5) - http://localhost:3004"
 cd "$BASE_DIR/plateai-mfe" && PORT=3005 npm run dev > "$BASE_DIR/logs/plateai.log" 2>&1 & P6=$!
 echo "   ✓ Started PlateAI MFE (PID: $P6) - http://localhost:3005"
 
+cd "$BASE_DIR/ai-chat-api" && npm run dev > "$BASE_DIR/logs/ai-chat-api.log" 2>&1 & P7=$!
+echo "   ✓ Started AI Chat API (PID: $P7) - http://localhost:3010"
+
 echo ""
 echo "✅ All services started!"
 echo "   Shell:          http://localhost:3000"
@@ -37,12 +40,13 @@ echo "   Workloads:      http://localhost:3002"
 echo "   Assure:         http://localhost:3003"
 echo "   Flows:          http://localhost:3004"
 echo "   PlateAI:        http://localhost:3005"
+echo "   AI Chat API:    http://localhost:3010"
 echo ""
 echo "📋 Logs are in $BASE_DIR/logs/"
 echo "🛑 To stop all services, run: $SCRIPT_DIR/stop-all.sh"
 
 # Save PIDs to file for stop script
-echo "$P1 $P2 $P3 $P4 $P5 $P6" > /tmp/plate-mfe-pids.txt
+echo "$P1 $P2 $P3 $P4 $P5 $P6 $P7" > /tmp/plate-mfe-pids.txt
 
 # Wait for all background processes
-wait $P1 $P2 $P3 $P4 $P5 $P6
+wait $P1 $P2 $P3 $P4 $P5 $P6 $P7

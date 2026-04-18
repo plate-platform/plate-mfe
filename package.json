@@ -1,0 +1,12 @@
+{
+  "name": "plate-platform-mfe",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n shell,origin,workloads,assure,flows,plateai,agents -c blue,cyan,green,yellow,magenta,red,white \"npm run dev --prefix shell\" \"npm run dev --prefix origin-mfe\" \"npm run dev --prefix workloads-mfe\" \"npm run dev --prefix assure-mfe\" \"npm run dev --prefix flows-mfe\" \"npm run dev --prefix plateai-mfe\" \"npm run dev --prefix agents-mfe\"",
+    "install:all": "sh scripts/install-all.sh",
+    "stop": "sh scripts/stop-all.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
