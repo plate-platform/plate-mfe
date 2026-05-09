@@ -19,6 +19,6 @@
 [submodule "chat-mfe"]
 	path = chat-mfe
 	url = git@github.com:plate-platform/chat-mfe.git
-[submodule "agents-mfe"]
-	path = agents-mfe
-	url = git@github.com:plate-platform/agents-mfe.git
+[submodule "agents-factory-mfe"]
+	path = agents-factory-mfe
+	url = git@github.com:plate-platform/agents-factory-mfe.git
