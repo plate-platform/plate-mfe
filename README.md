@@ -287,6 +287,8 @@ window.__PLATE_CONFIG__ = {
 
 ## 🔐 Authentication Flow
 
+> For the OSS vs Enterprise mode split, runtime-config templates, and Authentik setup walkthrough, see [AUTHENTICATION.md](AUTHENTICATION.md). The flow below describes the enterprise (`AUTH_ENABLED: true`) path.
+
 ```
 1. User clicks "Sign In" → login() called
 2. Redirect to AUTH_AUTHORITY for OIDC login
