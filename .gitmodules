@@ -22,3 +22,6 @@
 [submodule "agents-factory-mfe"]
 	path = agents-factory-mfe
 	url = git@github.com:plate-platform/agents-factory-mfe.git
+[submodule "cost-mfe"]
+	path = cost-mfe
+	url = git@github.com:plate-platform/cost-mfe.git

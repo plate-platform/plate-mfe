@@ -16,6 +16,7 @@ This is the `plate-mfe` submodule of the [plate-platform](../) umbrella. It cont
 | `plateai-mfe/` | PlateAI | 3005 | Legacy AI UI |
 | `chat-mfe/` | Chat | 3006 | Standalone AI chat (Vercel AI SDK) |
 | `agents-factory-mfe/` | Agents Factory | 3007 | Agent demo UI (local-only) |
+| `cost-mfe/` | Cost | 3008 | AI cost dashboard (cross-cutting view + admin/unpriced-events) |
 
 ## Stack
 
