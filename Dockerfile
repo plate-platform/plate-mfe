@@ -44,6 +44,14 @@ RUN npm ci
 COPY plateai-mfe/ .
 RUN npm run build -- --base=/mfe/plateai/
 
+# ─── Chat MFE (assistant panel) ─────────────────────────────────────────────
+FROM node:20-alpine AS chat-builder
+WORKDIR /app
+COPY chat-mfe/package*.json ./
+RUN npm ci
+COPY chat-mfe/ .
+RUN npm run build -- --base=/mfe/chat/
+
 # ─── Shell ────────────────────────────────────────────────────────────────────
 FROM node:20-alpine AS shell-builder
 WORKDIR /app/shell-sdk
@@ -67,6 +75,7 @@ COPY --from=workloads-builder /app/dist /usr/share/nginx/html/mfe/workloads
 COPY --from=assure-builder    /app/assure-mfe/dist /usr/share/nginx/html/mfe/assure
 COPY --from=flows-builder     /app/dist /usr/share/nginx/html/mfe/flows
 COPY --from=plateai-builder   /app/dist /usr/share/nginx/html/mfe/plateai
+COPY --from=chat-builder      /app/dist /usr/share/nginx/html/mfe/chat
 
 # nginx config: SPA fallback for shell and each MFE sub-path
 RUN cat > /etc/nginx/conf.d/default.conf <<'EOF'
