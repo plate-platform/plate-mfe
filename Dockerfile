@@ -19,7 +19,10 @@ RUN npm run build -- --base=/mfe/workloads/
 
 # ─── Assure MFE ───────────────────────────────────────────────────────────────
 FROM node:20-alpine AS assure-builder
-WORKDIR /app
+WORKDIR /app/shell-sdk
+COPY shell-sdk/ .
+RUN npm ci
+WORKDIR /app/assure-mfe
 COPY assure-mfe/package*.json ./
 RUN npm ci
 COPY assure-mfe/ .
@@ -43,7 +46,10 @@ RUN npm run build -- --base=/mfe/plateai/
 
 # ─── Shell ────────────────────────────────────────────────────────────────────
 FROM node:20-alpine AS shell-builder
-WORKDIR /app
+WORKDIR /app/shell-sdk
+COPY shell-sdk/ .
+RUN npm ci
+WORKDIR /app/shell
 COPY shell/package*.json ./
 RUN npm ci
 COPY shell/ .
@@ -53,12 +59,12 @@ RUN npm run build
 FROM nginx:alpine
 
 # Shell at root
-COPY --from=shell-builder /app/dist /usr/share/nginx/html
+COPY --from=shell-builder /app/shell/dist /usr/share/nginx/html
 
 # MFEs at sub-paths
 COPY --from=origin-builder    /app/dist /usr/share/nginx/html/mfe/origin
 COPY --from=workloads-builder /app/dist /usr/share/nginx/html/mfe/workloads
-COPY --from=assure-builder    /app/dist /usr/share/nginx/html/mfe/assure
+COPY --from=assure-builder    /app/assure-mfe/dist /usr/share/nginx/html/mfe/assure
 COPY --from=flows-builder     /app/dist /usr/share/nginx/html/mfe/flows
 COPY --from=plateai-builder   /app/dist /usr/share/nginx/html/mfe/plateai
 
